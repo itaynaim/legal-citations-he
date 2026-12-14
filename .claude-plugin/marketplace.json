@@ -1,0 +1,12 @@
+{
+  "name": "legal-citations-he",
+  "owner": { "name": "itaynaim" },
+  "description": "הערות שוליים לעבודות משפטיות בעברית, לפי כללי האזכור האחיד",
+  "plugins": [
+    {
+      "name": "legal-citations-he",
+      "source": "./plugins/legal-citations-he",
+      "description": "מוסיף ומסדר הערות שוליים בעבודה משפטית בעברית בקובץ Word, לפי כללי האזכור האחיד"
+    }
+  ]
+}

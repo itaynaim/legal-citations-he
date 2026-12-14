@@ -1,0 +1,75 @@
+{
+ "sites": [
+  {
+   "id": "s8",
+   "para": 1,
+   "after": "לפגיעה בזכויות המוגנות בו.",
+   "parts": [
+    {
+     "src": "kavod",
+     "section": "8"
+    },
+    "."
+   ]
+  },
+  {
+   "id": "bergman-full",
+   "para": 1,
+   "remove": "(בג\"ץ 98/69 ברגמן נ' שר האוצר, פ\"ד כג(1) 693, 698-699)",
+   "parts": [
+    {
+     "src": "bergman",
+     "page": "698–699"
+    },
+    "."
+   ]
+  },
+  {
+   "id": "gross",
+   "para": 2,
+   "remove": "(אייל גרוס, \"בריאות בישראל: בין זכות למצרך\", לאמת עמוד)",
+   "parts": [
+    "ראו ",
+    {
+     "src": "gross"
+    },
+    ". <hl>[לאמת עמוד]</hl>"
+   ]
+  },
+  {
+   "id": "cooter",
+   "para": 2,
+   "remove": "(Robert Cooter, Constitutional Consequentialism, 2002)",
+   "parts": [
+    {
+     "src": "cooter"
+    },
+    "."
+   ]
+  },
+  {
+   "id": "bergman-2",
+   "para": 3,
+   "remove": "(ברגמן, עמ' 699)",
+   "parts": [
+    {
+     "src": "bergman",
+     "page": "699"
+    },
+    "."
+   ]
+  },
+  {
+   "id": "bergman-3",
+   "para": 3,
+   "remove": "(שם, עמ' 698)",
+   "parts": [
+    {
+     "src": "bergman",
+     "page": "698"
+    },
+    "."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "kavod": {
+  "lang": "he",
+  "type": "statute",
+  "full": "ס' {section} לחוק-יסוד: כבוד האדם וחירותו",
+  "short": "ס' {section} לחוק-יסוד: כבוד האדם וחירותו",
+  "ibid": null
+ },
+ "bergman": {
+  "lang": "he",
+  "type": "case",
+  "full": "בג\"ץ 98/69 <b>ברגמן נ' שר האוצר</b>, פ\"ד כג(1) 693[[, {page}]] (1969)",
+  "short": "עניין <b>ברגמן</b>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "gross": {
+  "lang": "he",
+  "type": "article",
+  "full": "אייל גרוס \"בריאות בישראל: בין זכות למצרך\" <b>זכויות כלכליות, חברתיות ותרבותיות בישראל</b> 437[[, {page}]] (יורם רבין ויובל שני עורכים 2004)",
+  "short": "גרוס, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "cooter": {
+  "lang": "en",
+  "type": "article",
+  "full": "Robert Cooter, <i>Constitutional Consequentialism: Bargain Democracy Versus Median Democracy</i>, 3 <sc>Theoretical Inquiries in L.</sc> 1[[, {page}]] (2002)",
+  "short": "Cooter, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ }
+}

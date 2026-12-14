@@ -1,0 +1,226 @@
+{
+ "_readme": "תבניות להעתקה ל-sources.json. הן מראות צורה, ואינן מקור לפרטים: החלף כל פרט בפרט מהעבודה, ומה שחסר סמן <hl>[לאמת …]</hl>. _use הוא תיאור בלבד. * = הצורה לפי Bluebook, בלי דוגמה בספר הכללים.",
+ "law": {
+  "_use": "חוק",
+  "lang": "he",
+  "type": "statute",
+  "full": "ס' {section} לחוק החוזים (חלק כללי), התשל\"ג–1973",
+  "short": "ס' {section} לחוק החוזים (חלק כללי)",
+  "ibid": null
+ },
+ "basic_law": {
+  "_use": "חוק-יסוד, בלי שנה",
+  "lang": "he",
+  "type": "statute",
+  "full": "ס' {section} לחוק-יסוד: כבוד האדם וחירותו",
+  "short": "ס' {section} לחוק-יסוד: כבוד האדם וחירותו",
+  "ibid": null
+ },
+ "ordinance": {
+  "_use": "פקודה בנוסח חדש",
+  "lang": "he",
+  "type": "statute",
+  "full": "ס' {section} לפקודת הראיות [נוסח חדש], התשל\"א–1971",
+  "short": "ס' {section} לפקודת הראיות",
+  "ibid": null
+ },
+ "regulations": {
+  "_use": "תקנות",
+  "lang": "he",
+  "type": "statute",
+  "full": "תק' {section} לתקנות השמות, התשל\"ה–1975",
+  "short": "תק' {section} לתקנות השמות",
+  "ibid": null
+ },
+ "bill": {
+  "_use": "הצעת חוק; חובה לציין ה\"ח ועמוד",
+  "lang": "he",
+  "type": "statute",
+  "full": "הצעת חוק ההתיישנות, התשס\"ד–2004, ה\"ח הממשלה 610[[, {page}]]",
+  "short": "הצעת חוק ההתיישנות, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "explanatory_notes": {
+  "_use": "דברי הסבר לסעיף בהצעה",
+  "lang": "he",
+  "type": "statute",
+  "full": "דברי ההסבר לס' {section} בהצעת חוק החברות, התשנ\"ו–1995, ה\"ח 2[[, {page}]]",
+  "short": "דברי ההסבר לס' {section} בהצעת חוק החברות, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "knesset_committee": {
+  "_use": "פרוטוקול ועדה של הכנסת",
+  "lang": "he",
+  "type": "statute",
+  "full": "פרוטוקול ישיבה 110 של ועדת החוקה, חוק ומשפט, הכנסת ה-14[[, {page}]] (3.11.1997)",
+  "short": "פרוטוקול ישיבה 110 של ועדת החוקה, חוק ומשפט, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "case_printed": {
+  "_use": "פסק דין בפ\"ד, הפניה לעמוד",
+  "lang": "he",
+  "type": "case",
+  "full": "בג\"ץ 98/69 <b>ברגמן נ' שר האוצר</b>, פ\"ד כג(1) 693[[, {page}]] (1969)",
+  "short": "עניין <b>ברגמן</b>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "case_printed_paragraph": {
+  "_use": "פסק דין בפ\"ד, הפניה לפסקה של שופט",
+  "lang": "he",
+  "type": "case",
+  "full": "בג\"ץ 8091/14 <b>המוקד להגנת הפרט נ' שר הביטחון</b>, פ\"ד סז(2) 832[[, פס' {para} לפסק הדין של השופטת חיות]] (2014)",
+  "short": "עניין <b>המוקד להגנת הפרט</b>, לעיל ה\"ש {n}[[, בפס' {para} לפסק הדין של השופטת חיות]]",
+  "ibid": "שם[[, בפס' {para} לפסק הדין של השופטת חיות]]"
+ },
+ "case_database": {
+  "_use": "פסק דין במאגר (נבו, תקדין, אר\"ש)",
+  "lang": "he",
+  "type": "case",
+  "full": "בג\"ץ 8300/02 <b>נסר נ' ממשלת ישראל</b>[[, פס' {para} לפסק הדין של הנשיאה (בדימ') ביניש]] (אר\"ש 22.5.2012)",
+  "short": "עניין <b>נסר</b>, לעיל ה\"ש {n}[[, בפס' {para} לפסק הדין של הנשיאה (בדימ') ביניש]]",
+  "ibid": "שם[[, בפס' {para} לפסק הדין של הנשיאה (בדימ') ביניש]]"
+ },
+ "case_lower_court": {
+  "_use": "ערכאה שאינה העליון: סוג ומקום בסוגריים",
+  "lang": "he",
+  "type": "case",
+  "full": "ת\"א (מחוזי ב\"ש) 712/87 <b>נגאוקר נ' דנינו</b>, פ\"מ התשנ\"ד(3) 199[[, {page}]] (1994)",
+  "short": "עניין <b>נגאוקר</b>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "case_further_hearing": {
+  "_use": "דיון נוסף",
+  "lang": "he",
+  "type": "case",
+  "full": "דנ\"פ 4390/91 <b>מדינת ישראל נ' חג' יחיא</b>, פ\"ד מז(3) 661[[, {page}]] (1993)",
+  "short": "דנ\"פ <b>חג' יחיא</b>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "book": {
+  "_use": "ספר",
+  "lang": "he",
+  "type": "book",
+  "full": "יואל זוסמן <b>סדרי הדין האזרחי</b>[[ {page}]] (מהדורה שביעית, שלמה לוין עורך 1995)",
+  "short": "זוסמן, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "book_volume": {
+  "_use": "ספר בכרכים",
+  "lang": "he",
+  "type": "book",
+  "full": "סיליה וסרשטיין פסברג <b>משפט בין-לאומי פרטי</b> כרך א[[ {page}]] (2013)",
+  "short": "וסרשטיין פסברג, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "report": {
+  "_use": "דוח של גוף מפרסם",
+  "lang": "he",
+  "type": "book",
+  "full": "מבקר המדינה <b>מוכנות המדינה לרעידת אדמה – תשתיות לאומיות ומבנים</b>[[ {page}]] (2018)",
+  "short": "מבקר המדינה, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "article": {
+  "_use": "מאמר בכתב עת; כרך באותיות, בלי פסיק לפני העמוד",
+  "lang": "he",
+  "type": "article",
+  "full": "זמר בלונדהיים ונדיב מרדכי \"לקראת דוקטרינת אפקט מצבר: אגרגציה בביקורת שיפוטית חוקתית\" <b>משפטים</b> מד 569[[, {page}]] (2014)",
+  "short": "בלונדהיים ומרדכי, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "article_in_book": {
+  "_use": "מאמר בספר ערוך; בלי \"בתוך\"",
+  "lang": "he",
+  "type": "article",
+  "full": "אייל גרוס \"בריאות בישראל: בין זכות למצרך\" <b>זכויות כלכליות, חברתיות ותרבותיות בישראל</b> 437[[, {page}]] (יורם רבין ויובל שני עורכים 2004)",
+  "short": "גרוס, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "thesis": {
+  "_use": "תזה, דוקטורט",
+  "lang": "he",
+  "type": "book",
+  "full": "אושרה קנצפולסקי <b>תרופות חוקתיות לתופעה של פגיעה על ידי המשטרה בזכויות חשודים: גישה אמפירית</b>[[ {page}]] (חיבור לשם קבלת תואר \"דוקטור למשפטים\", אוניברסיטת חיפה 2014)",
+  "short": "קנצפולסקי, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "web_he": {
+  "_use": "אתר או ידיעה בעברית",
+  "lang": "he",
+  "type": "web",
+  "full": "טובה צימוקי \"פתרון לסחבת במערכת המשפט\" <b>ynet</b> (21.12.2017) https://www.ynet.co.il/articles/0,7340,L-5060004,00.html",
+  "short": "צימוקי, לעיל ה\"ש {n}"
+ },
+ "us_case": {
+  "_use": "פסק דין אמריקני",
+  "lang": "en",
+  "type": "case",
+  "full": "Atkins v. Virginia, 536 U.S. 304[[, {page}]] (2002)",
+  "short": "עניין <i>Atkins</i>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "uk_case": {
+  "_use": "פסק דין אנגלי; בלי פסיק אחרי הצדדים",
+  "lang": "en",
+  "type": "case",
+  "full": "R (Miller) v. Prime Minister [2020] AC 373[[, {page}]] (SC) (appeals taken from Eng. & Scot.)",
+  "short": "עניין <i>Miller</i>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "canada_case": {
+  "_use": "פסק דין קנדי",
+  "lang": "en",
+  "type": "case",
+  "full": "Haaretz.com v. Goldhar, [2018] 2 S.C.R. 3[[, {page}]]",
+  "short": "עניין <i>Haaretz.com</i>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "australia_case": {
+  "_use": "פסק דין אוסטרלי; מוטה כבר במלא, v בלי נקודה",
+  "lang": "en",
+  "type": "case",
+  "full": "<i>Williams v Commonwealth [No. 2]</i> (2014) 252 CLR 416[[, {page}]]",
+  "short": "עניין <i>Williams</i>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "cjeu_case": {
+  "_use": "בית הדין של האיחוד האירופי *",
+  "lang": "en",
+  "type": "case",
+  "full": "Case C-131/12, Google Spain SL v. Agencia Española de Protección de Datos (AEPD), ECLI:EU:C:2014:317[[, {¶} {para}]] (May 13, 2014)",
+  "short": "עניין <i>Google Spain</i>, לעיל ה\"ש {n}[[, בפס' {para}]]"
+ },
+ "us_statute": {
+  "_use": "חוק פדרלי אמריקני",
+  "lang": "en",
+  "type": "statute",
+  "full": "Sherman Act, 15 U.S.C. § {section}",
+  "short": "ס' {section} ל-Sherman Act, לעיל ה\"ש {n}"
+ },
+ "eu_regulation": {
+  "_use": "רגולציה אירופית *",
+  "lang": "en",
+  "type": "statute",
+  "full": "Regulation 2016/679[[, art. {section}]], 2016 O.J. (L 119) 1 (להלן: GDPR)",
+  "short": "[[ס' {section} ל-]]GDPR, לעיל ה\"ש {n}"
+ },
+ "treaty": {
+  "_use": "אמנה בלועזית *",
+  "lang": "en",
+  "type": "treaty",
+  "full": "Vienna Convention on the Law of Treaties[[ art. {section}]], <i>opened for signature</i> May 23, 1969, 1155 U.N.T.S. 331 (להלן: אמנת וינה)",
+  "short": "[[ס' {section} ל]]אמנת וינה, לעיל ה\"ש {n}"
+ },
+ "book_en": {
+  "_use": "ספר לועזי",
+  "lang": "en",
+  "type": "book",
+  "full": "<sc>Ethan Katsh & Orna Rabinovich-Einy, Digital Justice</sc>[[ {page}]] (2017)",
+  "short": "<sc>Katsh & Rabinovich-Einy</sc>, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "article_en": {
+  "_use": "מאמר לועזי",
+  "lang": "en",
+  "type": "article",
+  "full": "Richard A. Posner, <i>The Path Away from the Law</i>, 110 <sc>Harv. L. Rev.</sc> 1039[[, {page}]] (1997)",
+  "short": "Posner, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "article_in_book_en": {
+  "_use": "מאמר בספר לועזי",
+  "lang": "en",
+  "type": "article",
+  "full": "Ayelet Shachar, <i>Constituting Citizens: Oaths, Gender, Religious Attire</i>, <i>in</i> <sc>Canada in the World: Comparative Perspectives on the Canadian Constitution</sc> 123[[, {page}]] (Richard Albert & David R. Cameron eds., 2018)",
+  "short": "Shachar, לעיל ה\"ש {n}[[, בעמ' {page}]]"
+ },
+ "web_en": {
+  "_use": "אתר או בלוג לועזי; פסיק לפני הכתובת",
+  "lang": "en",
+  "type": "web",
+  "full": "Katy Barnett, <i>News: Vexatious litigants and the High Court</i>, <sc>Opinions on High</sc> (Mar. 22, 2019), https://shorturl.at/ersHN",
+  "short": "Barnett, לעיל ה\"ש {n}"
+ }
+}

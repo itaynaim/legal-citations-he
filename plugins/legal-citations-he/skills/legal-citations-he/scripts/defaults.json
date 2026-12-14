@@ -1,0 +1,8 @@
+{
+ "font": "David",
+ "size": 10,
+ "placement": "sentence",
+ "merge_same_sentence": true,
+ "foreign_notes": "rtl",
+ "para_style": "symbol"
+}

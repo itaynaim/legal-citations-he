@@ -1,0 +1,12 @@
+[1] P1 s8 (full)
+    ס' 8 לחוק-יסוד: כבוד האדם וחירותו.
+[2] P1 bergman-full (full)
+    בג"ץ 98/69 <b>ברגמן נ' שר האוצר</b>, פ"ד כג(1) 693, 698–699 (1969).
+[3] P2 gross (full)
+    ראו אייל גרוס "בריאות בישראל: בין זכות למצרך" <b>זכויות כלכליות, חברתיות ותרבותיות בישראל</b> 437 (יורם רבין ויובל שני עורכים 2004). <hl>[לאמת עמוד]</hl>
+[4] P2 cooter (full)
+    Robert Cooter, <i>Constitutional Consequentialism: Bargain Democracy Versus Median Democracy</i>, 3 <sc>Theoretical Inquiries in L.</sc> 1 (2002).
+[5] P3 bergman-2 (short)
+    עניין <b>ברגמן</b>, לעיל ה"ש 2, בעמ' 699.
+[6] P3 bergman-3 (ibid)
+    שם, בעמ' 698.
