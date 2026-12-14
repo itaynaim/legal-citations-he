@@ -7,12 +7,14 @@ Exit code 0 = no errors. WARNING lines are things a person should look at.
 """
 import argparse
 import difflib
+import os
 import re
 import sys
 
-import minixml as etree
-from docx_cite import body_paragraphs, para_text, run_cli
-from docx_package import auto_marks, is_numbered_note, load_docx, localname, read_parts, w
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # "python -I" hides the folder of the script
+import minixml as etree  # noqa: E402
+from docx_cite import body_paragraphs, para_text, run_cli  # noqa: E402
+from docx_package import auto_marks, is_numbered_note, load_docx, localname, read_parts, w  # noqa: E402
 
 MARK_RE = re.compile(r"\[\^(\d+)\]")
 INVISIBLE_RE = re.compile("[‎‏]")
@@ -35,6 +37,12 @@ def check_structure(parts):
     return errors
 
 
+def left_as_is(note):
+    """True for a footnote that is yellow from end to end: the author's own words, kept because they were not understood."""
+    runs = [r for r in note.iter(w("r")) if INVISIBLE_RE.sub("", "".join(t.text or "" for t in r.iter(w("t")))).strip()]
+    return bool(runs) and all(any(True for _ in r.iter(w("highlight"))) for r in runs)
+
+
 def check_notes(doc, notes):
     errors, warnings = [], []
     marks = [int(m.get(w("id"))) for m in auto_marks(doc)]
@@ -49,7 +57,8 @@ def check_notes(doc, notes):
         if not text:
             errors.append("footnote %d is empty" % n)
         elif text[-1] not in ".?!" and not text.endswith((".]", '."', ".)")) and text[-1] != "]":
-            warnings.append("footnote %d does not end with a period: …%s" % (n, text[-40:]))
+            if not left_as_is(note):
+                warnings.append("footnote %d does not end with a period: …%s" % (n, text[-40:]))
         for field in note.iter(w("instrText")):
             m = re.search(r"NOTEREF (\S+)", field.text or "")
             if m and m.group(1) not in names:

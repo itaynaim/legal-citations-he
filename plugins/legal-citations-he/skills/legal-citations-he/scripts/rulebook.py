@@ -17,7 +17,8 @@ import sys
 import tempfile
 import urllib.request
 
-from docx_cite import run_cli
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # "python -I" hides the folder of the script
+from docx_cite import run_cli  # noqa: E402
 
 HOME = "https://law.tau.ac.il/izkur"
 PAGE = "https://www.tau.ac.il/law/IZKUR3/izkur2021html-2.htm"

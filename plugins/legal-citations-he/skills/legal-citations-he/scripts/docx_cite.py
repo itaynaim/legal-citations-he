@@ -13,7 +13,9 @@ Needs Python 3.8+ and nothing else. The engine never edits IN.docx; it writes a 
 Plan model (see SKILL.md for the full spec):
   sources.json : { key: {lang, full, short, ibid?, name?} }   templates with {page}/{para}/{section}/{raw}/{n}
                  and optional blocks [[ ... ]] that are dropped when a placeholder inside is missing.
-  sites.json   : { "sites": [ {id, para, remove | after, place, parts:[str | {src, page|para|section|raw, force?}]} ] }
+  sites.json   : { "sites": [ {id, para, remove | after, place, parts:[str | {src, page|para|section|raw, force?}]} ],
+                   "not_done": [ {fn | para + text, why, need} ] }
+  Both may say what each detail rests on ("basis", "evidence"); certainty.py turns that into a report.
 
 Footnote text markup: <b>..</b> bold, <i>..</i> italic, <sc>..</sc> small caps, <u>..</u> underline,
 <hl>..</hl> yellow highlight (for [לאמת] flags), <L>..</L> / <R>..</R> force direction. "\n" starts a new paragraph.
@@ -25,18 +27,20 @@ import json
 import re
 import sys
 
-import minixml as etree
-from docx_fonts import body_font
-from docx_package import (CT_NS, OFFICE_REL as R_NS, PKG_REL_NS, W, W_NS, DocxError, auto_marks,
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # "python -I" hides the folder of the script
+import certainty  # noqa: E402
+import minixml as etree  # noqa: E402
+from docx_fonts import body_font  # noqa: E402
+from docx_package import (CT_NS, OFFICE_REL as R_NS, PKG_REL_NS, W, W_NS, DocxError, auto_marks,  # noqa: E402
                           comments_by_paragraph, is_auto_mark, is_numbered_note, load_docx, save_docx, w,
                           warnings_for)
+from sentences import LATIN_RE, TRAILING_CLOSERS, is_terminator, sentence_around  # noqa: E402
 
 FOOTNOTES_REL_TYPE = R_NS + "/footnotes"
 FOOTNOTES_CT = "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"
 
 LRM, RLM = "\u200e", "\u200f"
 HEBREW_RE = re.compile(r"[\u0590-\u05FF]")
-LATIN_RE = re.compile(r"[A-Za-z\u00C0-\u024F]")
 DIGIT_RE = re.compile(r"[0-9]")
 CLOSING_PUNCT = ".,;:)]}»\"'?!"
 OPENERS = {"(": ")", "[": "]", "{": "}"}
@@ -790,10 +794,6 @@ def locate_site(editor, site):
 
 
 FN_MARKER_GLYPHS = "\u25aa\u25a0\u25cf\u2022"  # ▪ ■ ● • used by drafts to flag a footnote mark
-SENTENCE_END = ".?!"
-TRAILING_CLOSERS = "\"'”״)]"
-NOT_SENTENCE_END = {"art", "no", "v", "vs", "ltd", "inc", "co", "cmt", "pt", "para", "paras", "pp", "p", "ed", "eds",
-                    "al", "cf", "sec", "ch", "vol", "rev", "eg", "ie", "st", "dr", "mr", "ms"}
 
 
 def removal_mask(n, ranges):
@@ -804,31 +804,14 @@ def removal_mask(n, ranges):
     return mask
 
 
-def _is_terminator(text, mask, i, boundaries=()):
-    """True when text[i] ends a sentence: . ? ! followed by whitespace / end / a removed range.
-
-    `boundaries` are positions where a footnote mark sits (or is being anchored): a period directly
-    followed by a mark ends a sentence even when the author left no space before the next one."""
-    n = len(text)
-    if mask[i] or text[i] not in SENTENCE_END:
-        return False
-    k = i + 1
-    while k < n and text[k] in TRAILING_CLOSERS and not mask[k]:
-        k += 1
-    while k < n and mask[k]:
-        k += 1
-    if k < n and not text[k].isspace() and k not in boundaries:
-        return False
-    if text[i] == ".":
-        j = i - 1
-        tok = []
-        while j >= 0 and LATIN_RE.match(text[j]):
-            tok.append(text[j])
-            j -= 1
-        word = "".join(reversed(tok)).lower()
-        if word and (len(word) == 1 or word in NOT_SENTENCE_END):
-            return False  # initials and abbreviations such as "art." or "F."
-    return True
+def with_own_period(text, mask, rng):
+    """"Sentence. (cite). Next": the citation stood as a sentence of its own, so its period goes with it."""
+    if not rng or text[rng[1]:rng[1] + 1] != "." or text[rng[1] + 1:rng[1] + 2] == ".":
+        return rng
+    j = rng[0] - 1
+    while j >= 0 and (mask[j] or text[j].isspace() or text[j] in TRAILING_CLOSERS):
+        j -= 1
+    return (rng[0], rng[1] + 1) if j >= 0 and is_terminator(text, mask, j, {j + 1}) else rng
 
 
 def target_index(text, mask, anchor_start, start, mode, boundaries=()):
@@ -864,14 +847,14 @@ def target_index(text, mask, anchor_start, start, mode, boundaries=()):
     while j >= 0 and (mask[j] or text[j] == " " or text[j] in TRAILING_CLOSERS):
         j -= 1
     boundaries = set(boundaries) | {anchor_start, start}
-    if j >= 0 and _is_terminator(text, mask, j, boundaries):
+    if j >= 0 and is_terminator(text, mask, j, boundaries):
         k = j + 1
         while k < n and text[k] in TRAILING_CLOSERS and not mask[k]:
             k += 1
         return k
     i = start
     while i < n:
-        if _is_terminator(text, mask, i, boundaries):
+        if is_terminator(text, mask, i, boundaries):
             k = i + 1
             while k < n and text[k] in TRAILING_CLOSERS and not mask[k]:
                 k += 1
@@ -1084,8 +1067,14 @@ def load_plan(args):
         plan = json.load(fh)
     sites = plan["sites"] if isinstance(plan, dict) else plan
     opts = {k: v for k, v in load_defaults().items() if k in PLAN_OPTIONS}
+    opts["not_done"] = []
     if isinstance(plan, dict):
-        opts.update({k: plan[k] for k in PLAN_OPTIONS if k in plan})
+        opts.update({k: plan[k] for k in PLAN_OPTIONS + ("not_done",) if k in plan})
+    certainty.check_sources(sources)
+    for site in sites:
+        for part in site.get("parts", []):
+            if isinstance(part, dict):
+                certainty.check_basis("site %s" % site.get("id"), part)
     if opts["foreign_notes"] not in ("rtl", "ltr"):
         raise ValueError("foreign_notes must be 'rtl' (rule 35.3) or 'ltr' (start at the left margin)")
     FOREIGN_NOTES["ltr"] = opts["foreign_notes"] == "ltr"
@@ -1134,6 +1123,8 @@ def order_sites(doc, sites, opts):
         ed = ParaEditor(paras[pi])
         located = [(site,) + locate_site(ed, site) for site in plist]  # (site, rng, pos)
         mask = removal_mask(len(ed.text), [rng for _, rng, _ in located if rng])
+        located = [(site, with_own_period(ed.text, mask, rng), pos) for site, rng, pos in located]
+        mask = removal_mask(len(ed.text), [rng for _, rng, _ in located if rng])
         marks = {pos for pos, _el in fn_ref_positions(ed.p).values()}
         keyed = {}
         for site, rng, pos in located:
@@ -1170,6 +1161,56 @@ def existing_footnote_ids(parts):
     return sorted(int(f.get(w("id"))) for f in root.findall(w("footnote")) if is_numbered_note(f))
 
 
+def footnote_texts(parts):
+    if "word/footnotes.xml" not in parts:
+        return {}
+    root = etree.fromstring(parts["word/footnotes.xml"])
+    return {int(f.get(w("id"))): " ".join(para_text(p, False) for p in f.iter(w("p"))).strip()
+            for f in root.findall(w("footnote")) if is_numbered_note(f)}
+
+
+def take_not_done(parts, doc, sites, opts):
+    """Validate the plan's "not_done" list. A footnote on it stays as the author wrote it, in yellow.
+    Returns (all sites, [certainty.Undone], the paragraphs' texts)."""
+    texts = [ParaEditor(p).text for p in body_paragraphs(doc)]
+    notes = footnote_texts(parts)
+    claimed = {int(s["fn"]) for s in sites if s.get("fn") is not None}
+    undone = certainty.check_not_done(opts["not_done"], texts, notes, claimed)
+    kept = [{"id": "not-done-%d" % int(x["fn"]), "fn": int(x["fn"]), "_kept": True,
+             "parts": ["<hl>%s</hl>" % (notes[int(x["fn"])] or "[הערה ריקה]")]}
+            for x in opts["not_done"] if x.get("fn") is not None]
+    return sites + kept, undone, texts
+
+
+def marks_left(ordered, opts, texts):
+    """Warnings for what the author marked and no site removes and "not_done" does not list:
+    to-do marks, and parentheses that close a sentence (the other way to give a source)."""
+    handled = {}
+    for g in ordered + opts["_removal_only"]:
+        for _site, rng, _pos in g["members"]:
+            if rng:
+                handled.setdefault(g["para"], []).append(rng)
+    for x in opts["not_done"]:
+        if x.get("fn") is None:
+            s = texts[x["para"]].index(x["text"])
+            handled.setdefault(x["para"], []).append((s, s + len(x["text"])))
+    return ["NOT HANDLED in P%d: %s (give it a site, or list it under \"not_done\")" % m
+            for m in certainty.unhandled_marks(texts, handled)] + [
+        "LEFT IN PARENTHESES in P%d: %s (a source? give it a site; if it is part of the text, leave it)" % m
+        for m in certainty.unhandled_parentheses(texts, handled)]
+
+
+def note_places(doc):
+    """{footnote number: the sentence its mark closes}, read from the finished text."""
+    out = {}
+    for p in body_paragraphs(doc):
+        text = para_text(p)
+        for m in re.finditer(r"\[\^(\d+)\]", text):
+            before = re.sub(r"(?:\[\^\d+\]\s*)+$", "", text[:m.start()]).rstrip()
+            out[int(m.group(1))] = sentence_around(text, max(0, len(before) - 1), len(before))
+    return out
+
+
 def check_replacement(parts, sites):
     """When the draft already has footnotes, every one of them must be taken over by a site ("fn": id)."""
     have = existing_footnote_ids(parts)
@@ -1187,6 +1228,7 @@ def cmd_check(args):
     parts = load_docx(args.docx)
     doc = etree.fromstring(parts["word/document.xml"])
     sources, sites, opts = load_plan(args)
+    sites, undone, texts = take_not_done(parts, doc, sites, opts)
     replacing = check_replacement(parts, sites)
     ordered, _ = order_sites(doc, sites, opts)
     USE_FIELDS["on"] = True
@@ -1205,14 +1247,22 @@ def cmd_check(args):
     if latin_rtl:
         print("NOTE: these footnotes open with a foreign full citation but carry Hebrew prose, so they stay "
               "right-to-left; open them with a Hebrew lead-in (ראו …) or set \"dir\": \"ltr\": %s" % latin_rtl)
-    for wmsg in warnings_for(parts) + warns:
+    for wmsg in warnings_for(parts) + warns + marks_left(ordered, opts, texts):
         print("WARNING:", wmsg)
+    no_basis = sorted(k for k, s in sources.items() if isinstance(s, dict) and not s.get("basis"))
+    if no_basis:
+        print("NOTE: sources with no \"basis\" count as unchecked (medium at most):", no_basis)
+    rows = certainty.grade(ordered, sources, {})
+    for row in rows:
+        if row.level == certainty.LOW:
+            print("LOW [%d]: %s" % (row.number, "; ".join(row.reasons)))
     unused = {k for k in sources if not k.startswith("_")} - {p["src"] for s in sites for p in s.get("parts", []) if isinstance(p, dict)}
     if unused:
         print("NOTE: sources never cited:", sorted(unused))
     merged = sum(1 for g in ordered if len(g["members"]) > 1)
     print("OK: %d footnotes from %d sites (placement=%s; %d footnotes merge several sites of one sentence)"
           % (len(ordered), len(sites), opts["placement"], merged))
+    print(certainty.summary(rows, undone))
     if replacing:
         print("REPLACING: the %d footnotes already in the document are rewritten by this plan"
               % len(existing_footnote_ids(parts)))
@@ -1224,6 +1274,7 @@ def cmd_apply(args):
     parts = load_docx(args.docx)
     doc = etree.fromstring(parts["word/document.xml"])
     sources, sites, opts = load_plan(args)
+    sites, undone, texts = take_not_done(parts, doc, sites, opts)
     replacing = check_replacement(parts, sites)
     old_bm = [b for b in doc.iter(w("bookmarkStart")) if (b.get(w("name")) or "").startswith("_RefFN")]
     if old_bm and not replacing:
@@ -1283,10 +1334,14 @@ def cmd_apply(args):
     parts["word/footnotes.xml"] = etree.tostring(fn_root, xml_declaration=True, encoding="UTF-8", standalone=True)
     parts["word/document.xml"] = etree.tostring(doc, xml_declaration=True, encoding="UTF-8", standalone=True)
     save_docx(parts, args.out)
-    for wmsg in warnings_for(parts) + warns:
+    for wmsg in warnings_for(parts) + warns + marks_left(ordered, opts, texts):
         print("WARNING:", wmsg)
     print("wrote %s with %d footnotes (from %d sites, placement=%s, font=%s)" % (
         args.out, len(ordered), len(sites), opts["placement"], font))
+    rows = [r._replace(markup=display_text(r.markup)) for r in certainty.grade(ordered, sources, note_places(doc))]
+    stem = os.path.splitext(args.out)[0]
+    certainty.write_report(stem + certainty.REPORT_SUFFIX, os.path.basename(stem), rows, undone, build_runs)
+    print("%s -> %s" % (certainty.summary(rows, undone), stem + certainty.REPORT_SUFFIX))
     if args.report:
         with open(args.report, "w", encoding="utf-8") as fh:
             for g in ordered:

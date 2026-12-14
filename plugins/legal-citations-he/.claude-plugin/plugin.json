@@ -1,7 +1,7 @@
 {
   "name": "legal-citations-he",
   "displayName": "הערות שוליים בעבודות משפטיות",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "מוסיף ומסדר הערות שוליים בעבודה משפטית בעברית בקובץ Word, לפי כללי האזכור האחיד. Hebrew legal footnotes for Word papers.",
   "author": { "name": "itaynaim" },
   "repository": "https://github.com/itaynaim/legal-citations-he",

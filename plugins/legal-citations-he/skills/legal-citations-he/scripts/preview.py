@@ -14,7 +14,8 @@ import subprocess
 import sys
 import tempfile
 
-from docx_cite import run_cli
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # "python -I" hides the folder of the script
+from docx_cite import run_cli  # noqa: E402
 
 CANDIDATES = [
     "/Applications/LibreOffice.app/Contents/MacOS/soffice",
