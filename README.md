@@ -30,11 +30,11 @@
 
 ### ב-Claude, בדפדפן או באפליקציה
 
-1. ודאו שהרצת קוד דלוקה: ‏**Settings ← Capabilities ← Code execution and file creation**.
+1. ודאו שהרצת קוד דלוקה: ‏**Settings → Capabilities → Code execution and file creation**.
 2. [הורידו את ה-ZIP](https://github.com/itaynaim/legal-citations-he/releases/latest/download/legal-citations-he.zip) ואל תפתחו אותו.
 3. היכנסו ל-[Plugins](https://claude.ai/customize/plugins), לחצו **Add**, בחרו **Upload skill** והעלו את הקובץ. אם האפשרות לא מופיעה, בחרו **Upload plugin**.
 
-אל תשתמשו בכפתור הירוק Code ← Download ZIP שבראש העמוד: הוא מוריד את כל המאגר, ולא את קובץ ההתקנה.
+אל תשתמשו בכפתור הירוק Code → Download ZIP שבראש העמוד: הוא מוריד את כל המאגר, ולא את קובץ ההתקנה.
 
 ב-Mac, ‏Safari עלול לפתוח את ה-ZIP לבד. במקרה כזה הורידו בדפדפן אחר, או לחצו על התיקייה בכפתור ימני ובחרו Compress.
 
@@ -51,7 +51,7 @@
 
 ## שימוש
 
-פותחים שיחה חדשה, מצרפים את העבודה כקובץ ‎.docx וכותבים:
+פותחים שיחה חדשה, מצרפים את העבודה כקובץ Word (docx) וכותבים:
 
 > תוסיף הערות שוליים לפי כללי האזכור האחיד
 
